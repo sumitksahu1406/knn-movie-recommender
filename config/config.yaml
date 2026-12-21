@@ -1,0 +1,7 @@
+artifacts_root: artifacts
+
+data_ingestion:
+  root_dir: artifacts/data_ingestion
+  source_url: https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
+  zip_file: artifacts/data_ingestion/ml-latest-small.zip
+  unzip_dir: artifacts/data_ingestion
