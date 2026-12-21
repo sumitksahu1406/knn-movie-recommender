@@ -14,3 +14,8 @@ data_validation:
   clean_movies_file: artifacts/data_validation/movies_clean.csv
   status_file: artifacts/data_validation/status.txt
   min_ratings_per_movie: 50
+
+data_transformation:
+  root_dir: artifacts/data_transformation
+  clean_ratings_file: artifacts/data_validation/ratings_clean.csv
+  matrix_file: artifacts/data_transformation/movie_user_matrix.pkl

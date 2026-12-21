@@ -19,3 +19,9 @@ class DataValidationConfig:
     clean_movies_file: Path
     status_file: Path
     min_ratings_per_movie: int
+
+@dataclass(frozen=True)
+class DataTransformationConfig:
+    root_dir: Path
+    clean_ratings_file: Path
+    matrix_file: Path

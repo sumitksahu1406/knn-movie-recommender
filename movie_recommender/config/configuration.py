@@ -2,7 +2,7 @@ from pathlib import Path
 
 from movie_recommender.constants import CONFIG_FILE_PATH
 from movie_recommender.utils.common import read_yaml, create_directories
-from movie_recommender.entity.config_entity import DataIngestionConfig, DataValidationConfig
+from movie_recommender.entity.config_entity import DataIngestionConfig, DataValidationConfig, DataTransformationConfig
 
 
 class ConfigurationManager:
@@ -31,4 +31,13 @@ class ConfigurationManager:
             clean_movies_file=Path(c["clean_movies_file"]),
             status_file=Path(c["status_file"]),
             min_ratings_per_movie=c["min_ratings_per_movie"],
+        )
+
+    def get_data_transformation_config(self) -> DataTransformationConfig:
+        c = self.config["data_transformation"]
+        create_directories([c["root_dir"]])
+        return DataTransformationConfig(
+            root_dir=Path(c["root_dir"]),
+            clean_ratings_file=Path(c["clean_ratings_file"]),
+            matrix_file=Path(c["matrix_file"]),
         )
