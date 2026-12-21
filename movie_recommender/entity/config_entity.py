@@ -8,3 +8,14 @@ class DataIngestionConfig:
     source_url: str
     zip_file: Path
     unzip_dir: Path
+
+
+@dataclass(frozen=True)
+class DataValidationConfig:
+    root_dir: Path
+    movies_file: Path
+    ratings_file: Path
+    clean_ratings_file: Path
+    clean_movies_file: Path
+    status_file: Path
+    min_ratings_per_movie: int

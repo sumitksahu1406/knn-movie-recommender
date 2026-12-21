@@ -2,7 +2,7 @@ from pathlib import Path
 
 from movie_recommender.constants import CONFIG_FILE_PATH
 from movie_recommender.utils.common import read_yaml, create_directories
-from movie_recommender.entity.config_entity import DataIngestionConfig
+from movie_recommender.entity.config_entity import DataIngestionConfig, DataValidationConfig
 
 
 class ConfigurationManager:
@@ -18,4 +18,17 @@ class ConfigurationManager:
             source_url=c["source_url"],
             zip_file=Path(c["zip_file"]),
             unzip_dir=Path(c["unzip_dir"]),
+        )
+
+    def get_data_validation_config(self) -> DataValidationConfig:
+        c = self.config["data_validation"]
+        create_directories([c["root_dir"]])
+        return DataValidationConfig(
+            root_dir=Path(c["root_dir"]),
+            movies_file=Path(c["movies_file"]),
+            ratings_file=Path(c["ratings_file"]),
+            clean_ratings_file=Path(c["clean_ratings_file"]),
+            clean_movies_file=Path(c["clean_movies_file"]),
+            status_file=Path(c["status_file"]),
+            min_ratings_per_movie=c["min_ratings_per_movie"],
         )
