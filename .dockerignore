@@ -1,0 +1,6 @@
+.git
+artifacts
+logs
+notebooks
+__pycache__
+*.egg-info
