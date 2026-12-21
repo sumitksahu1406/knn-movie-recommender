@@ -3,6 +3,7 @@ from movie_recommender.config.configuration import ConfigurationManager
 from movie_recommender.components.data_ingestion import DataIngestion
 from movie_recommender.components.data_validation import DataValidation
 from movie_recommender.components.data_transformation import DataTransformation
+from movie_recommender.components.model_trainer import ModelTrainer
 
 try:
     config_manager = ConfigurationManager()
@@ -15,7 +16,10 @@ try:
 
     logger.info(">>>>> Data Transformation started <<<<<")
     DataTransformation(config_manager.get_data_transformation_config()).run()
-    
+
+    logger.info(">>>>> Model Training started <<<<<")
+    ModelTrainer(config_manager.get_model_trainer_config()).run()
+
     logger.info(">>>>> Pipeline completed <<<<<")
 except Exception as e:
     logger.exception(e)

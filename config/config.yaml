@@ -19,3 +19,12 @@ data_transformation:
   root_dir: artifacts/data_transformation
   clean_ratings_file: artifacts/data_validation/ratings_clean.csv
   matrix_file: artifacts/data_transformation/movie_user_matrix.pkl
+
+
+model_trainer:
+  root_dir: artifacts/model_trainer
+  matrix_file: artifacts/data_transformation/movie_user_matrix.pkl
+  movies_file: artifacts/data_validation/movies_clean.csv
+  model_file: artifacts/model_trainer/model.pkl
+  metric: cosine
+  n_recommendations: 5

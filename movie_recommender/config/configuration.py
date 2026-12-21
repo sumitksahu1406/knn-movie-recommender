@@ -2,7 +2,7 @@ from pathlib import Path
 
 from movie_recommender.constants import CONFIG_FILE_PATH
 from movie_recommender.utils.common import read_yaml, create_directories
-from movie_recommender.entity.config_entity import DataIngestionConfig, DataValidationConfig, DataTransformationConfig
+from movie_recommender.entity.config_entity import DataIngestionConfig, DataValidationConfig, DataTransformationConfig, ModelTrainerConfig
 
 
 class ConfigurationManager:
@@ -40,4 +40,16 @@ class ConfigurationManager:
             root_dir=Path(c["root_dir"]),
             clean_ratings_file=Path(c["clean_ratings_file"]),
             matrix_file=Path(c["matrix_file"]),
+        )
+    
+    def get_model_trainer_config(self) -> ModelTrainerConfig:
+        c = self.config["model_trainer"]
+        create_directories([c["root_dir"]])
+        return ModelTrainerConfig(
+            root_dir=Path(c["root_dir"]),
+            matrix_file=Path(c["matrix_file"]),
+            movies_file=Path(c["movies_file"]),
+            model_file=Path(c["model_file"]),
+            metric=c["metric"],
+            n_recommendations=c["n_recommendations"],
         )

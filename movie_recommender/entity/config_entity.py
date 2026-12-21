@@ -25,3 +25,12 @@ class DataTransformationConfig:
     root_dir: Path
     clean_ratings_file: Path
     matrix_file: Path
+
+@dataclass(frozen=True)
+class ModelTrainerConfig:
+    root_dir: Path
+    matrix_file: Path
+    movies_file: Path
+    model_file: Path
+    metric: str
+    n_recommendations: int
